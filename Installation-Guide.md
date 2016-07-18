@@ -1,0 +1,97 @@
+# Installation Guide
+
+The following installation methods are tested on the following:
+
+| OS              | Version              | Condition          |
+|-----------------|----------------------|--------------------|
+| Mac OS          | Yosemite             | Working            |
+| Mac OS          | El Capitan           | Working            |
+| Ubuntu          | 16.04                | Working            |
+| CentOS          | 7                    | Working            |
+
+Mac OS: Yosemite
+Ubuntu: 16.04
+CentOS: 7
+
+If you find that _any_ of the methods doesn't work please open an issue. If you try it on a system/version and it works, please let us know so that we can update the guide.
+
+## Dependencies
+
+### Mac OS
+
+```
+brew install gsl
+```
+
+### Ubuntu
+
+```
+apt-get install liblapack-dev
+```
+
+### CentOS
+
+```
+yum install lapack-devel
+```
+
+## Stable version
+
+### Binary
+
+You can obtain CamFort 0.800 in binary form for [Linux x64](http://www.cl.cam.ac.uk/research/dtg/naps/camfort).
+
+### Cabal
+
+```
+cabal install camfort
+```
+
+## Development version
+
+This is the cutting edge version that should work but may occasionally have bugs.
+
+First obtain the source for development version by cloning the repository:
+
+```
+git clone git@github.com:camfort/camfort.git
+cd camfort
+```
+
+### Using stack (preferred way)
+
+Stack is a great way to manage Haskell projects in development. Learn more on obtaining Stack on their [Github page](https://www.github.com/commercialhaskell/stack).
+
+```
+stack setup
+stack build
+```
+
+Use `stack exec camfort` to run within this directory.
+
+To build a profiling version use
+
+```
+stack build --enable-executable-profiling --enable-library-profiling --ghc-options="-fprof-auto -rtsopts"
+```
+
+### Using cabal
+
+First you need to obtain the latest version Cabal and Glasgow Haskell Compiler.
+
+Then due Cabal's lack of handling build-tools, you need to install Happy parser and Alex lexer generators as follows:
+
+```
+cabal install happy alex
+```
+
+Now you can build CamFort like so:
+
+```
+cabal sandbox init
+cabal install --only-dependencies
+cabal build exe:camfort
+cabal install
+```
+
+Use `cabal exec camfort` to run within this directory.
