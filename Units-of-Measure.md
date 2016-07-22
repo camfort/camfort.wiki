@@ -112,7 +112,7 @@ division `/`, power `**`, and whitespace for multiplication. So a derived
 unit representing _Joule_ would be `kg m**2 / s**2`. Parantheses can be used
 for clarification.
 
-The formal description of the grammar is
+Te formal description of the grammar is
 
 ```
 UNIT ::= 1
@@ -126,3 +126,65 @@ UNIT ::= 1
 
 where `1` is special unit to signify a scalar, `id` is a case insensitive series
 of characters, and `n` is an integer.
+
+## Command line commands
+
+CamFort offers four commands for units-of-measure checking, namely
+`units-check`, `units-suggest`, `units-infer`, and `units-synth`. Only
+`units-check` is necessary for the core verification function. The other three
+eases the process of integrating annotations within large projects.
+
+### Checking
+
+Verification happens using `units-check` command. It requires a project
+directory or a source file as its input and checks the code against the present
+annotations. The command syntax is as follows:
+
+```
+$ camfort units-check <src dir/file>
+```
+
+### Suggestion
+
+CamFort does not need manual annotation of all declared variables that carry
+units. CamFort provides `units-suggest` command to give a minimal set of
+variables in the project that requires annotation. We call these set of
+variables _critical variables_. The syntax for the command is
+
+```
+$ camfort units-suggest <src dir/file>
+```
+
+In large projects, we observed that around 10% of the variables ever need
+annotation and the rest can be inferred.
+
+### Inference
+
+Once the critical variables are annotated, CamFort can infer and report back
+what all variables involved in equations with the critical variables have as
+their units. The command for this utility is `units-infer`. The syntax for
+the command is
+
+```
+$ camfort units-infer <src dir/file>
+```
+
+Inference would also report back inconsistencies like `units-check` if it
+can't deduce a consistent set of units.
+
+### Synthesis
+
+If you are happy with the inferences made using `units-infer`, then
+`units-synth` can take the project and insert all inferred annotations back
+to the source files reducing the effort it takes to copy all inferences back
+to the source tree. The syntax for this operation is
+
+```
+$ camfort units-infer <src dir/file> <dst dir/file>
+```
+
+It is possible to set the destination to the source so that the related files in
+the original project are overwritten.
+
+Note that this process preserves the rest of the source with its original
+formatting.
