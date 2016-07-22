@@ -144,6 +144,36 @@ annotations. The command syntax is as follows:
 $ camfort units-check <src dir/file>
 ```
 
+Below is an example of a unit-wise inconsistent source code due to the way
+distance calculated from acceleration.
+
+```fortran
+$ cat distance_calc.f90
+program distance_calc
+  != unit m :: x
+  != unit s :: time
+  != unit m / s**2 :: acceleration
+  integer :: acceleration, time, distance
+  distance = acceleration * time
+end program distance_calc
+
+$ camfort units-check distance_calc.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Checking units for "distance_calc.f90"
+
+distance_calc2.f90: inconsistent units of measure
+distance_calc2.f90: Caused by at least one of the following terms:
+distance_calc2.f90: line (5,14): distance_calc_acceleration1
+distance_calc2.f90: line (5,28): distance_calc_time2
+distance_calc2.f90: checked 3 user variables
+```
+
+For this example CamFort detecs the inconsistency an reports back the variables
+that might be involved in the inconsistency. Right now the output involves a
+fully qualified name such as `distance_calc_acceleration1`, but we are looking
+into simplifying that. This localisation is not very helpful in such a contrived
+example, but can quickly help to debug errors in large projects.
+
 ### Suggestion
 
 CamFort does not need manual annotation of all declared variables that carry
@@ -158,6 +188,23 @@ $ camfort units-suggest <src dir/file>
 In large projects, we observed that around 10% of the variables ever need
 annotation and the rest can be inferred.
 
+Example usage:
+
+```
+$ cat distance_calc.f90
+program distance_calc
+  integer :: speed, time, distance
+  distance = speed * time
+end program distance_calf
+
+$ camfort units-suggest distance_calc
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Infering critical variables for units inference in directory "distance_calc.f90"
+
+distance_calc.f90:
+distance_calc.f90: Critical variables: distance,speed
+```
+
 ### Inference
 
 Once the critical variables are annotated, CamFort can infer and report back
@@ -171,6 +218,28 @@ $ camfort units-infer <src dir/file>
 
 Inference would also report back inconsistencies like `units-check` if it
 can't deduce a consistent set of units.
+
+Here's an example of inference:
+
+```
+$ cat distance_calc.f90
+program distance_calc
+  != unit m / s :: speed
+  != unit m :: distance
+  integer :: speed, time, distance
+  distance = speed * time
+end program distance_calf
+
+$ camfort units-infer distance_calc.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Inferring units for "distance_calc.f90"
+
+distance_calc3.f90:
+((4,3),(4,34))	unit (m / s) :: speed
+((4,3),(4,34))	unit (s) :: time
+((4,3),(4,34))	unit (m) :: distance
+distance_calc3.f90: checked/inferred 3 user variables
+```
 
 ### Synthesis
 
