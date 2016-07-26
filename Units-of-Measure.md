@@ -14,6 +14,15 @@ There are two main forms of annotations. One for associating units to unit
 declarations referred as **unit specifications** and one for assigning names
 to complicated derived units referred as **unit declarations**.
 
+All annotations are embedded in comments. In the examples below, the annotations
+are used with `!` character, i.e. Fortran 90 style comments, but feel free to
+change it according to appropriate Fortran specification.
+
+An importing part of syntax to remember is that `=` must always be the first
+character of the comment if it is an annotation, this makes CamFort's life
+easier and provides a visual clue to the programmer as to what is an annotation
+and what is not.
+
 ### Unit specifications
 
 The general syntax is
@@ -24,13 +33,6 @@ The general syntax is
 
 where `<unit>` can be a base or derived unit, and `<variable>` is the variable
 the unit is attached to.
-
-Note that the comment character (i.e. `!` above) needs to be changed according
-to whatever Fortran version is being used.
-
-Also note that `=` must always be the first character of the comment, this
-makes CamFort's life easier and provides a visual clue to the programmer as to
-what is an annotation and what is not.
 
 Unit specifications occur before the variable declaration in the source code and
 there can be no Fortran statements between the specification and the
