@@ -127,7 +127,7 @@ UNIT ::= 1
 where `1` is special unit to signify a scalar, `id` is a case insensitive series
 of characters, and `n` is an integer.
 
-## Command line commands
+## Usage
 
 CamFort offers four commands for units-of-measure checking, namely
 `units-check`, `units-suggest`, `units-infer`, and `units-synth`. Only
