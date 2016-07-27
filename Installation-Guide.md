@@ -111,3 +111,7 @@ $ cabal install
 ```
 
 Use `cabal exec camfort` to run within this directory.
+
+## Troubleshooting
+
+* "I have linking problems with iconv". Some Mac OS configurations have problems due to multiple installations of libiconv. There is some very useful advice here: http://blog.omega-prime.co.uk/?p=96
