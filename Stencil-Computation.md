@@ -23,6 +23,10 @@ _neighbouring indices_. This means if the induction variable on the LHS
 is `i`, then the all accesses using that index on the RHS have to be in the form
 of `i + k`, where `k` is some constant.
 
+For all the examples below, assume that assignments occur in a `DO` loop and
+the induction variable of the loop is the indexing variable on the LHS of the
+assignment.
+
 ## Syntax
 
 There are two main annotations. One is to describe the shape of a stencil
