@@ -356,16 +356,134 @@ approximations, but in some cases approximations may vastly simplify the region.
 
 ## Usage
 
-Coming soon...
+Stencil verification is done via `camfort` command line tool. There are three
+main functions namely, checking, inference, and synthesis. Below lies their
+descriptions and usage information.
 
 ### Checking
 
-Coming soon...
+Checking is the essential mechanism for verification. It takes your project or
+source file and checks the annotations with respect to the stencil computations.
+It does not complain if there are stencils in the code that are not annotated.
+
+As long as you are willing to write annotations manually, this is the only tool
+command you will need.
+
+The command syntax is:
+
+```
+$ camfort stencil-check <src file/dir>
+```
+
+Here's a succeeding example:
+
+```
+$ cat stencil-example.f90
+program stencil_example
+  integer, dimension(10) :: a, b
+  integer :: i
+
+  do i = 2, 9
+    != stencil readOnce, centered(depth=1, dim=1, irreflexive) :: b
+    a(i) = b(i-1) * 2 * b(i+1)**3
+  end do
+end program stencil_example
+
+$ camfort stencils-check stencil-example.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Checking stencil specs for "stencil-example.f90"
+
+Output of the analysis:
+
+stencil-example.f90
+(7:5,7:33)	Correct.
+```
+
+Here's an inconsistent example:
+
+```
+$ cat stencil-example.f90
+program stencil_example
+  integer, dimension(10) :: a, b
+  integer :: i
+
+  do i = 2, 9
+    != stencil readOnce, centered(depth=1, dim=1) :: b
+    a(i) = b(i-1) * 2 * b(i+1)**3
+  end do
+end program stencil_example
+
+$ camfort stencils-check stencil-example.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Checking stencil specs for "stencil-example.f90"
+
+Output of the analysis:
+
+stencil-example.f90
+(7:5,7:33)	Not well specified:
+		  expecting: stencil readOnce, (centered(depth=1, dim=1)) :: b
+		  inferred:  stencil readOnce, (centered(depth=1, dim=1, irreflexive)) :: b
+```
 
 ### Inference
 
-Coming soon...
+Inference is a mechanism to help you integrate annotations into a project and
+help you figure out what complicated specifications should be.
+
+Given the source code, this command computes the specifications for all valid
+stencil computations and report back to the command line.
+
+The command syntax is:
+
+```
+$ camfort stencils-infer <src file/dir>
+```
+
+Example usage:
+
+```
+$ cat stencil-example.f90
+program stencil_example
+  integer, dimension(10) :: a, b
+  integer :: i
+
+  do i = 2, 9
+    != stencil readOnce, centered(depth=1, dim=1) :: b
+    a(i) = b(i-1) * 2 * b(i+1)**3
+  end do
+end program stencil_example
+
+$ camfort stencils-check stencil-example.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Infering stencil specs for "stencil-example.f90"
+
+Output of the analysis:
+
+stencil-example.f90
+((6,5),(6,33)) 	stencil readOnce, (centered(depth=1, dim=1, irreflexive)) :: b
+```
 
 ### Synthesis
 
-Coming soon...
+Synthesis takes inference a step further and places appropriate annotations in
+the source code after inference automatically. We suggest you first do inference
+and see if you are convinced by the specifications and then use synthesis to
+insert them back into your source code.
+
+The command syntax is:
+
+```
+$ camfort stencils-synth <src file/dir> <dst file/dir>
+```
+
+Example usage:
+
+```
+$ camfort stencils-synth stencil-example.f90 dst/stencil-example.f90
+CamFort 0.802 - Cambridge Fortran Infrastructure.
+Synthesising stencil specs for "stencil-example.f90"
+
+
+Writing refactored file to: dst/stencil-example.f90
+Writing dst/stencil-example.f90
+```
