@@ -14,7 +14,7 @@ CamFort works with existing tool-chains using annotations embedded in comments w
 units of variables and can automatically check whether units are consistently
 used and report back where it went wrong if they are inconsistent.
 
-Stencil verification allows you to describe and verify the access patterns your code makes over arrays in order to catch array indexing errors.
+[Stencil verification](https://github.com/camfort/camfort/wiki/Stencil-Computation) allows you to describe and verify the access patterns your code makes over arrays in order to catch array indexing errors.
 
 Common block and equivalence refactoring allows you to remove deprecated idioms from your code.
 
