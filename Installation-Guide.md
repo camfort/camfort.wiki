@@ -39,7 +39,7 @@ $ brew install --HEAD camfort/camfort/camfort
 $ brew install gsl pcre gmp
 ```
 
-### Ubuntu
+#### Ubuntu
 
 ```
 $ apt-get install liblapack-dev
