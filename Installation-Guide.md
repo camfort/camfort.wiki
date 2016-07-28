@@ -55,7 +55,7 @@ $ yum install lapack-devel
 
 #### Binary
 
-You can obtain CamFort 0.800 in binary form for [Linux x64](http://www.cl.cam.ac.uk/research/dtg/naps/camfort).
+You can obtain CamFort 0.804 in binary form for [Linux x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-Linux-x64.tar.gz) and [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-MacOS-x64.tar.gz).
 
 #### Cabal
 
