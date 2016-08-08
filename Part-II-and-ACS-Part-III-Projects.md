@@ -1,8 +1,8 @@
-# Part II and III Projects
+# Part II and ACS/Part III Projects
 
 This page lists project ideas for Part II and Part III projects for University
 of Cambridge students. If you are interested in these projects feel free to
-contact Mistral Contrastin or Dr. Andrew Rice.
+contact Mistral Contrastin or Dr Andrew Rice.
 
 If you are not a Cambridge student, but interested in extending CamFort with
 any of these ideas please open an issue and we can discuss further.
@@ -52,7 +52,7 @@ configuration combinations for #defined constants etc. one way to evaluate this
 would be to use our corpus and do a study of how much of the preprocessor you
 need to implement to parse some percentage of the corpus.
 
-## Part III project ideas
+## ACS/Part III project ideas
 
 These are the projects better suited for research, as they more open-ended.
 
