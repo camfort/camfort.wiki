@@ -39,7 +39,7 @@ $ brew install --HEAD camfort/camfort/camfort
 $ brew install gsl pcre gmp
 ```
 
-### Ubuntu
+#### Ubuntu
 
 ```
 $ apt-get install liblapack-dev
@@ -55,7 +55,12 @@ $ yum install lapack-devel
 
 #### Binary
 
-You can obtain CamFort 0.800 in binary form for [Linux x64](http://www.cl.cam.ac.uk/research/dtg/naps/camfort).
+You can obtain CamFort 0.804 in binary form for: 
+
+| OS | sha256 |
+|----|--------|
+| [Linux x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-Linux-x64.tar.gz) | d59b2762f1fe2e355d08c528e665032760f0ae82727ec61b20c170ef0d99d242 |
+| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-MacOS-x64.tar.gz) | d4479692f4d993c0f3468273341c94b89a068d85cdca7111978e8a9856037630 |
 
 #### Cabal
 
@@ -111,3 +116,7 @@ $ cabal install
 ```
 
 Use `cabal exec camfort` to run within this directory.
+
+## Troubleshooting
+
+* "I have linking problems with iconv". Some Mac OS configurations have problems due to multiple installations of libiconv. There is some very useful advice here: http://blog.omega-prime.co.uk/?p=96
