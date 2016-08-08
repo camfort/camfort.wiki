@@ -2,7 +2,7 @@
 
 This page lists project ideas for Part II and Part III projects for University
 of Cambridge students. If you are interested in these projects feel free to
-contact Mistral Contrastin or Dr Andrew Rice.
+contact Mistral Contrastin or Dr. Andrew Rice.
 
 If you are not a Cambridge student, but interested in extending CamFort with
 any of these ideas please open an issue and we can discuss further.
