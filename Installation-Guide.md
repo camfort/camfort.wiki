@@ -55,7 +55,9 @@ $ yum install lapack-devel
 
 #### Binary
 
-You can obtain CamFort 0.804 in binary form for: 
+You can always obtain the latest Camfort releases from this website: https://github.com/camfort/camfort/releases
+
+You can obtain the older CamFort release 0.804 in binary form for: 
 
 | OS | sha256 |
 |----|--------|
