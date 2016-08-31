@@ -28,3 +28,4 @@ This document is for the benefit of maintainers and wouldn't provide any useful 
        10. Make a new commit and push it
        11. Fire up an older macOS version and repeat GOTO 4
  8. Let Dr Rice know to start Windows builds
+ 9. Make a commit after all is over to bump the version number and push
