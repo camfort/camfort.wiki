@@ -6,7 +6,7 @@ CamFort is a verification and refactoring tool for Fortran providing:
  * automatic refactoring for improving the code quality
  * verification of program properties
 
-CamFort works with existing tool-chains using annotations embedded in comments within your existing codebase.
+CamFort works with existing tool-chains using annotations embedded in comments within your existing codebase. If you want to hear about updated on CamFort then please sign-up to the [mailing list](https://lists.cam.ac.uk/mailman/listinfo/cl-camfort).
 
 ## Usage
 
