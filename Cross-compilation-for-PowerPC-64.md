@@ -17,3 +17,5 @@ Configure cabal to split on arch/os as per the cross compiling GHC instructions
 # Compile camfort
 
     git clone https://github.com/camfort/camfort.git
+
+...work in progress...
