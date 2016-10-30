@@ -25,17 +25,17 @@ GHC depends on a native version of ncurses. You need to compile --with-termlib b
 
 Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO.
 
-    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX LDFLAGS="-L$PREFIX/lib"
-
-Try to compile. This will fail in libraries/terminfo. As far as I can see GHC is not passing the LDFLAGS option down the tree.  I fixed this by hardcoding LDFLAGS in libraries/terminfo/configure.ac (replace $PREFIX with your real prefix):
+As far as I can see GHC is not passing the LDFLAGS option down the tree.  I fixed this by hardcoding LDFLAGS in libraries/terminfo/configure.ac (replace $PREFIX with your real prefix):
 
     LD_FLAGS="-L$PREFIX/lib"
 
-Rerun the build in the libraries/terminfo directory
+Rerun autoconf in libraries/terminfo
 
     autoconf
-    make clean
-    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX
+
+Run configure and make from the top level
+
+    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX LDFLAGS="-L$PREFIX/lib"
     make
 
 Configure cabal to split on arch/os as per the cross compiling GHC instructions i.e. home/.cabal/config should contain:
