@@ -27,7 +27,7 @@ Download the ghc sources and configure for the target architecture. Create a bui
 
 As far as I can see GHC is not passing the LDFLAGS option down the tree.  I fixed this by hardcoding LDFLAGS in libraries/terminfo/configure.ac (replace $PREFIX with your real prefix):
 
-    LD_FLAGS="-L$PREFIX/lib"
+    AC_SUBST(LD_FLAGS,"-L$PREFIX/lib")
 
 Rerun autoconf in libraries/terminfo
 
