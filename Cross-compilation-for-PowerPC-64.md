@@ -23,7 +23,7 @@ GHC depends on a native version of ncurses. You need to compile --with-termlib b
 
 # Build GHC
 
-Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO.
+Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO and Stage1Only = YES.
 
 As far as I can see GHC is not passing the LDFLAGS option down the tree.  I fixed this by hardcoding LDFLAGS in libraries/terminfo/configure.ac (replace $PREFIX with your real prefix):
 
