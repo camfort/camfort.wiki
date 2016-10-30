@@ -14,6 +14,15 @@ Create a build.mk from the sample and set HADDOCK_DOCS = NO
 
 Configure cabal to split on arch/os as per the cross compiling GHC instructions
 
+# Cross compile ncurses and install it
+
+    wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.0.tar.gz
+    tar zxvf ncurses-6.0.tar.gz
+    cd ncurses-6.0
+    ./configure --target powerpc64-linux-gnu --prefix=[ppcinstalllocation] --with-termlib CPPFLAGS=-P
+    make
+    make install
+
 # Compile camfort
 
     git clone https://github.com/camfort/camfort.git
