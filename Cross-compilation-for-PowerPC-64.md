@@ -25,18 +25,12 @@ GHC depends on a native version of ncurses. You need to compile --with-termlib b
 
 Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO and Stage1Only = YES.
 
-As far as I can see GHC is not passing the LDFLAGS option down the tree.  I fixed this by hardcoding LDFLAGS in libraries/terminfo/configure.ac (replace $PREFIX with your real prefix):
-
-    AC_SUBST(LD_FLAGS,"-L$PREFIX/lib")
-
-Rerun autoconf in libraries/terminfo
-
-    autoconf
-
-Run configure and make from the top level
-
-    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX LDFLAGS="-L$PREFIX/lib"
+    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX
     make
+
+The build will then fail when compiling terminfo because it can't find the ncurses library. I couldn't work out a way to get the build system to propagate the LDFLAGS and CFLAGS options into the terminfo build: I think the built-in cabal is swallowing them. Instead let the build fail and then copy and paste the cabal/configure command that failed and manually add -L$PREFIX/lib to LDFLAGS and --extra-lib-dirs and add -I$PREFIX/include to CFLAGS and --extra-include-dirs.
+
+Let this run, ignore the warning about unrecognised --with-compiler flag, and then run make again.
 
 Configure cabal to split on arch/os as per the cross compiling GHC instructions i.e. home/.cabal/config should contain:
 
