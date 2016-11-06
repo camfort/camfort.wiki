@@ -1,0 +1,99 @@
+These instructions are for compiling for a target machine PowerPC64, big-endian, POWER7, glibc 2.12 (e.g. RHEL 6.6). The host operating system is Ubuntu 16.04.
+
+# Choose a local installation location
+
+    PREFIX=/home/acr31/ppc64
+
+# Build environment
+
+You need to install a cross compiling gcc and binutils:
+
+    sudo apt-get install gcc-5-powerpc64-linux-gnu
+
+There are good instructions for building a cross-compiling GHC here: https://ghc.haskell.org/trac/ghc/wiki/Building/CrossCompiling
+
+# Cross compile ncurses and install it
+
+GHC depends on a native version of ncurses. You need to compile --with-termlib because otherwise ncurses doesn't provide the library files the ghc wants. You also need -P on CPPFLAGS. 
+
+    wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.0.tar.gz
+    tar zxvf ncurses-6.0.tar.gz
+    cd ncurses-6.0
+    ./configure --target powerpc64-linux-gnu --prefix=$PREFIX --with-termlib CPPFLAGS=-P
+    make
+    make install
+
+# Build GHC
+
+Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO and Stage1Only = YES.
+
+    ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX
+    make
+
+The build will then fail when compiling terminfo because it can't find the ncurses library. I couldn't work out a way to get the build system to propagate the LDFLAGS and CFLAGS options into the terminfo build: I think the built-in cabal is swallowing them. Instead let the build fail and then copy and paste the cabal/configure command that failed and manually add -L$PREFIX/lib to LDFLAGS and --extra-lib-dirs and add -I$PREFIX/include to CFLAGS and --extra-include-dirs.
+
+Let this run, ignore the warning about unrecognised --with-compiler flag, and then run make again.
+
+# Install a new cabal
+
+On my machine the version of GHC I downloaded wouldn't play nice with cabal resulting in mysterious errors.  Download the cabal library *and* the cabal install tool from https://www.haskell.org/cabal/download.html and install in $PREFIX
+
+# Cross compile OpenBLAS
+
+    git clone https://github.com/xianyi/OpenBLAS.git
+    git checkout v0.2.19
+    cd OpenBLAS
+    make CC=/usr/bin/powerpc64-linux-gnu-gcc FC=/usr/bin/powerpc64-linux-gnu-gfortran LD=/usr/bin/powerpc64-linux-gnu-ld HOSTCC=gcc TARGET=POWER7
+    make PREFIX=$PREFIX install
+
+# Download camfort
+
+    git clone https://github.com/camfort/camfort.git
+    git checkout v0.901
+    cd camfort
+    # Remove spurious reference to TemplateHaskell
+    sed -e "s/TemplateHaskell, //" -i src/Camfort/Specification/Units/Environment.hs
+
+# Configure your sandbox
+
+    $PREFIX/bin/cabal sandbox init
+    cat <<EOF > cabal.config
+    compiler: ghc
+    with-compiler: $PREFIX/bin/powerpc64-unknown-linux-gnu-ghc
+    with-hc-pkg:   $PREFIX/bin/powerpc64-unknown-linux-gnu-ghc-pkg
+    configure-option: --host=powerpc64-unknown-linux
+
+    program-locations
+      gcc-location:   powerpc64-linux-gnu-gcc
+      ar-location:    powerpc64-linux-gnu-ar
+      ld-location:    powerpc64-linux-gnu-ld
+      strip-location: powerpc64-linux-gnu-strip
+
+    program-default-options
+      hsc2hs-options: -x
+    EOF
+
+# Compile hmatrix
+
+    $PREFIX/bin/cabal install hmatrix-0.18.0.0 --flags=openblas \
+        --extra-include-dirs="$PREFIX/include" \
+        --extra-lib-dirs="$PREFIX/lib"
+
+# Create a fake glibc function
+
+Ubuntu 16.04 has glibc version 2.23 whereas the target machine has glibc 2.12. However, there's actually only one function which is actually missing for our needs. (You can find this out by building camfort and doing 'ldd -v camfort' on the target machine).  The function which is missing is __fdelt_chk.  Create fake object file for this function:
+
+    cat <<EOF > fdelt_chk.c
+    #include <sys/select.h>
+    __asm__(".symver __fdelt_chk,__fdelt_chk@GLIBC_2.15");
+    long int __fdelt_chk (long int d) {
+      return d / __NFDBITS;
+    }
+    EOF
+    cat <<EOF > version-script.txt
+    GLIBC_2.15 {
+          	   global:
+       		    __fdelt_chk;
+    };
+    EOF
+    powerpc64-linux-gnu-gcc -o fdelt_chk.o fdelt_chk.c -Wl,--version-script -Wl,version-script.txt -c
