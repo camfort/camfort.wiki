@@ -97,3 +97,20 @@ Ubuntu 16.04 has glibc version 2.23 whereas the target machine has glibc 2.12. H
     };
     EOF
     powerpc64-linux-gnu-gcc -o fdelt_chk.o fdelt_chk.c -Wl,--version-script -Wl,version-script.txt -c
+
+# Compile camfort (and statically link in the fake glibc symbol)
+
+   $PREFIX/bin/cabal install --ghc-options="fdelt_chk.o"
+
+# Build a distribution tarball
+
+   mkdir camfort
+   cp --preserve=links $PREFIX/lib/libopenblas* camfort
+   cp .cabal-sandbox/bin/camfort camfort
+   tar zcf camfort.tar.gz camfort
+
+# Execute (on target machine)
+
+   tar xf camfort.tar.gz
+   cd camfort
+   LD_LIBRARY_PATH=. ./camfort
