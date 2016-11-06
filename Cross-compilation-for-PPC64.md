@@ -113,4 +113,4 @@ Ubuntu 16.04 has glibc version 2.23 whereas the target machine has glibc 2.12. H
 
     tar xf camfort.tar.gz
     cd camfort
-   LD_LIBRARY_PATH=. ./camfort
+    LD_LIBRARY_PATH=. ./camfort
