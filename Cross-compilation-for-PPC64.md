@@ -27,6 +27,9 @@ GHC depends on a native version of ncurses. You need to compile --with-termlib b
 
 Download the ghc sources and configure for the target architecture. Create a build.mk from the sample and set HADDOCK_DOCS = NO and Stage1Only = YES.
 
+    wget http://downloads.haskell.org/~ghc/8.0.1/ghc-8.0.1-src.tar.xz
+    tar xf ghc-8.0.1-src.tar.xz
+    cd ghc-8.0.1
     ./configure --target=powerpc64-linux-gnu --prefix=$PREFIX
     make
 
