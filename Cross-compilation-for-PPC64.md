@@ -19,7 +19,7 @@ GHC depends on a native version of ncurses. You need to compile --with-termlib b
     wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.0.tar.gz
     tar zxvf ncurses-6.0.tar.gz
     cd ncurses-6.0
-    ./configure --target powerpc64-linux-gnu --prefix=$PREFIX --with-termlib CPPFLAGS=-P
+    ./configure --host=powerpc64-linux-gnu --prefix=$PREFIX --with-termlib CPPFLAGS=-P
     make
     make install
 
