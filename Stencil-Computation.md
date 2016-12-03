@@ -113,10 +113,10 @@ The `<region>` is described later and `<alias>` is a case insensitive
 identifier. Wherever a base region can be used in the syntax an alias can also
 be used.
 
-Example usage is shown below:
+An example usage is shown below:
 
 ```fortran
-!= stencil fivepoint = centered(depth=1,dim=1)*reflexive(dim=2) + centered(depth=1,dim=2)*reflexive(dim=1)
+!= stencil fivepoint = centered(depth=1,dim=1)*pointed(dim=2) + centered(depth=1,dim=2)*pointed(dim=1)
 
 call f(42)
 
