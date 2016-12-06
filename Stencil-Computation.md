@@ -66,7 +66,7 @@ Consider the following example:
 
 ```fortran
 != stencil centered(depth=1, dim=1) :: a
-!= stencil reflexive(dim=1) :: b
+!= stencil pointed(dim=1) :: b
 x(i) = a(i-1) + a(i) + a(i+1) + b(i)
 ```
 
@@ -200,14 +200,14 @@ a(i) = b(i-2) + b(i-1) + b(i+1) + b(i+2)
 As you can see, the array access `b(i)` is missing, but the specification with
 a centered region still conforms due to `nonpointed` modifier.
 
-The term `nonpointed` is derived from the idea of a pointwise computation in which every input position maps directly onto the same output position. Each assignment in a pointwise computation is `pointed` and so a stencil ommiting that particular assignment is `nonpointed`.
+The term `nonpointed` is derived from the idea of a pointwise computation in which every input position maps directly onto the same output position. Each assignment in a pointwise computation is `pointed` and so a stencil omitting that particular assignment is `nonpointed`.
 
 #### Forward
 
 Forward regions have the following general syntax:
 
 ```
-forward(depth=k, dim=d[, irreflexive])
+forward(depth=k, dim=d[, nonpointed])
 ```
 
 A forward region is like centered except the indices range from the induction
@@ -225,7 +225,7 @@ a(i) = b(i) + b(i+1) + b(i+2) + b(i+3)
 Backward regions have the following general syntax:
 
 ```
-backward(depth=k, dim=d[, irreflexive])
+backward(depth=k, dim=d[, nonpointed])
 ```
 
 A backward region is like a centered region except the indices range from the induction
@@ -243,7 +243,7 @@ a(i) = b(i) + b(i-1) + b(i-2) + b(i-3)
 Pointed regions have the following general syntax:
 
 ```
-reflexive(dim=d)
+pointed(dim=d)
 ```
 
 Note that pointed regions do not take a `depth` parameter or a `nonpointed`
@@ -398,7 +398,7 @@ program stencil_example
   integer :: i
 
   do i = 2, 9
-    != stencil readOnce, centered(depth=1, dim=1, irreflexive) :: b
+    != stencil readOnce, centered(depth=1, dim=1, nonpointed) :: b
     a(i) = b(i-1) * 2 * b(i+1)**3
   end do
 end program stencil_example
@@ -436,7 +436,7 @@ Output of the analysis:
 stencil-example.f90
 (7:5,7:33)	Not well specified:
 		  expecting: stencil readOnce, (centered(depth=1, dim=1)) :: b
-		  inferred:  stencil readOnce, (centered(depth=1, dim=1, irreflexive)) :: b
+		  inferred:  stencil readOnce, (centered(depth=1, dim=1, nonpointed)) :: b
 ```
 
 The error contains the line number and character position of the error. In this case it runs from character 5 to character 33 on line 7.
@@ -475,7 +475,7 @@ Infering stencil specs for "stencil-example.f90"
 Output of the analysis:
 
 stencil-example.f90
-((6,5),(6,33)) 	stencil readOnce, (centered(depth=1, dim=1, irreflexive)) :: b
+((6,5),(6,33)) 	stencil readOnce, (centered(depth=1, dim=1, nonpointed)) :: b
 ```
 
 ### Synthesis
