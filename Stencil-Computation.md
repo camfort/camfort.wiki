@@ -346,8 +346,8 @@ For example consider the following specification:
 != stencil atLeast, forward(depth=1,dim=1) * backward(depth=1,dim=2) :: b
 ```
 
-Any pattern that contains `a(i,j) = b(i,j) + b(i+1,j) + b(i,j-1) + b(i+1,j-1)`
-would conform with this specification.
+Any pattern that contains combination of `b(i,j)`, `b(i+1,j)`, `b(i,j-1)`, and
+`b(i+1,j-1)` would conform with this specification.
 
 Here is a conforming example:
 
