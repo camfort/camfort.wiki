@@ -269,25 +269,19 @@ precise specifications on complex access patterns.
 
 #### Addition
 
-The addition operator, `+`, expresses disjunction (or-ing) of regions meaning that if every index conforms with etierh the left or the right side of `+`, then the whole stencil computation conforms.
+The addition operator, `+`, expresses disjunction (or-ing) of regions meaning that if every index conforms with either the left or the right side of `+` and there are indices in the computation that conform with each of the left and right side regions, then the computation conforms with the specification.
 
 Here's an example:
 
 ```fortran
 != stencil forward(depth=1,dim=1,nonpointed) + backward(depth=2,dim=1,nonpointed) :: b
-a(i) = b(i-2) + b(i+1)
+a(i) = b(i-2) + b(i-1) + b(i+1)
 ```
 
-This conforms because the index `i-2` is drawn from indices of the `backward` pattern (on the right of the `+`) and the index `i+1` is drawn from the `forward` pattern (on the left of the `+`.
+This conforms because the indices `i-2` and `i-1` are drawn from indices of the `backward` pattern (on the right of the `+`) and the index `i+1` is drawn from the `forward` pattern (on the left of the `+`.
 
 The operands of `+` are independent. In the example above they represent disjoint
 regions because each index is drawn from one side only.  However, it is possible for the regions to overlap without changing the meaning.
-
-One thing to note here is that if `backward(depth=2, dim=1, nonpointed)` was
-the whole region without `+` operator, then both `i-1` and `i-2` have to appear
-within the access patterns, but combining it with `+` operator changes the
-meaning of the specification. So the access pattern no longer has to cover
- the whole region, but must lie within it.
 
 #### Product
 
