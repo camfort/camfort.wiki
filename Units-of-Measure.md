@@ -36,7 +36,7 @@ the unit is attached to.
 
 Unit specifications occur before the variable declaration in the source code and
 there can be no Fortran statements between the specification and the
-delcaration. Here are some examples:
+declaration. Here are some examples:
 
 This is correct:
 
@@ -63,7 +63,7 @@ real :: m
 real :: t
 ```
 
-In the absence of unit alises, unit specifications implicitly declares that
+In the absence of unit aliases, unit specifications implicitly declares that
 unit. This means it is up to the programmer to use units consistently. Since
 CamFort have no inherent understanding of what units there are it would
 treat `kg` and `kilogram` as different entities if they are used inconsistently.
@@ -81,7 +81,7 @@ The syntax for units aliases is
 ```
 
 Again `<unit>` is a base or derived unit and `<alias>` is a case insensitive
-identifier that can later be used as `<unit>` or one of its constitutents.
+identifier that can later be used as `<unit>` or one of its constituents.
 
 As long as the alias is within the same program unit as its reference, it can
 be placed anywhere.
@@ -111,7 +111,7 @@ derived units.
 
 Units may be combined with similar operators used in Fortran expressions. For
 division `/`, power `**`, and whitespace for multiplication. So a derived
-unit representing _Joule_ would be `kg m**2 / s**2`. Parantheses can be used
+unit representing _Joule_ would be `kg m**2 / s**2`. Parentheses can be used
 for clarification.
 
 Te formal description of the grammar is
@@ -170,7 +170,7 @@ distance_calc2.f90: line (5,28): distance_calc_time2
 distance_calc2.f90: checked 3 user variables
 ```
 
-For this example CamFort detecs the inconsistency an reports back the variables
+For this example CamFort detects the inconsistency an reports back the variables
 that might be involved in the inconsistency. Right now the output involves a
 fully qualified name such as `distance_calc_acceleration1`, but we are looking
 into simplifying that. This localisation is not very helpful in such a contrived
@@ -201,7 +201,7 @@ end program distance_calf
 
 $ camfort units-suggest distance_calc
 CamFort 0.802 - Cambridge Fortran Infrastructure.
-Infering critical variables for units inference in directory "distance_calc.f90"
+Inferring critical variables for units inference in directory "distance_calc.f90"
 
 distance_calc.f90:
 distance_calc.f90: Critical variables: distance,speed
