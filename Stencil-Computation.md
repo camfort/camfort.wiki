@@ -1,6 +1,6 @@
 # Verifying stencil computations
 
-A stencil computation consists of an iteratated assignment to elements of an array by an expression that involves arrays indexed by some function of the indices used to assign to the target.
+A stencil computation consists of an iterated assignment to elements of an array by an expression that involves arrays indexed by some function of the indices used to assign to the target.
 
 Stencil computations are common in numerical code and hence in scientific computing.
 
@@ -80,7 +80,7 @@ uniqueness of the access pattern per array. For example a specification for
 for array `a` that involves the subexpression `a(i+1) + a(i+1)` can never be
 `readOnce` because `i+1` is repeated while indexing `a`.
 
-Note that the stencil specification must immediately preceed the stencil computation. If the computation is broken into multiple statements the specification must be attached to the
+Note that the stencil specification must immediately precede the stencil computation. If the computation is broken into multiple statements the specification must be attached to the
 assignment into the target array. For example:
 
 ```fortran
@@ -158,7 +158,7 @@ a(i) = b(i-2) + b(i-1) + b(i) + b(i+1) + b(i+2)
 
 From this we can make the following observations:
 
-1. The stencil specification correctly preceeds a stencil assignment
+1. The stencil specification correctly precedes a stencil assignment
 2. The specification declares that it is specifying how the array `b` is read
 3. From the LHS of the assignment we see that the induction variable is `i`
 4. From the specification we expect to see the first dimension of `b` accessed in a centered manner to depth 2. This means that we read from position `i`, `i-1` and `i+1` (depth 1) and `i-2` and  `i+2` (depth 2).
@@ -269,7 +269,7 @@ precise specifications on complex access patterns.
 
 #### Addition
 
-The addition operator, `+`, expresses disjunction (or-ing) of regions meaning that if every index conforms with etierh the left or the right side of `+`, then the whole stencil computation conforms.
+The addition operator, `+`, expresses disjunction (or-ing) of regions meaning that if every index conforms with either the left or the right side of `+`, then the whole stencil computation conforms.
 
 Here's an example:
 
@@ -470,7 +470,7 @@ end program stencil_example
 
 $ camfort stencils-check stencil-example.f90
 CamFort 0.802 - Cambridge Fortran Infrastructure.
-Infering stencil specs for "stencil-example.f90"
+Inferring stencil specs for "stencil-example.f90"
 
 Output of the analysis:
 
