@@ -170,7 +170,7 @@ distance_calc2.f90: line (5,28): distance_calc_time2
 distance_calc2.f90: checked 3 user variables
 ```
 
-For this example CamFort detects the inconsistency an reports back the variables
+For this example CamFort detects the inconsistency and reports back the variables
 that might be involved in the inconsistency. Right now the output involves a
 fully qualified name such as `distance_calc_acceleration1`, but we are looking
 into simplifying that. This localisation is not very helpful in such a contrived
