@@ -147,7 +147,7 @@ $ camfort units-check <src dir/file>
 ```
 
 Below is an example of a unit-wise inconsistent source code due to the way
-distance calculated from acceleration.
+distance is calculated from acceleration.
 
 ```fortran
 $ cat distance_calc.f90
