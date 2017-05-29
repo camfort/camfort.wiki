@@ -36,19 +36,22 @@ $ brew install --HEAD camfort/camfort/camfort
 #### Mac OS
 
 ```
-$ brew install gsl pcre gmp
+$ brew install gsl pcre gmp z3
 ```
 
 #### Ubuntu
 
 ```
-$ apt-get install liblapack-dev
+$ apt-get install liblapack-dev z3
 ```
+
+You might need to use a personal package archive (PPA) for Z3 if you are
+running 14.04 or earlier (such as `hvr/z3`).
 
 #### CentOS
 
 ```
-$ yum install lapack-devel
+$ yum install lapack-devel z3
 ```
 
 ### Stable version
