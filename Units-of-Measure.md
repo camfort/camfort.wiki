@@ -110,16 +110,17 @@ series of characters. A derived unit is a combination of base, or aliased
 derived units.
 
 Units may be combined with similar operators used in Fortran expressions. For
-division `/`, power `**`, and whitespace for multiplication. So a derived
-unit representing _Joule_ would be `kg m**2 / s**2`. Parentheses can be used
-for clarification.
+division `/`, power `**`, and ` ` (whitespace) or `*` for multiplication. So a derived
+unit representing _Joule_ would be `kg m**2 / s**2` (or, if you prefer `kg * m**2 / s**2`).
+Parentheses can be used for clarification.
 
-Te formal description of the grammar is
+The formal description of the grammar is
 
 ```
 UNIT ::= 1
        | id
        | UNIT UNIT
+       | UNIT * UNIT
        | UNIT / UNIT
        | UNIT ** n
        | UNIT ** ( n / n )
