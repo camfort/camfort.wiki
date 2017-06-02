@@ -63,7 +63,7 @@ You can obtain the older CamFort release 0.902 in binary form for:
 
 | OS | sha256 |
 |----|--------|
-| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.902/camfort-macOS-x64.tar.gz) | a930d990f800d82bda6ef11d36826381a44167cf97e3b7174e27a0a93d5405f0 |
+| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.902/camfort-macOS-x64.tar.gz) | 335e302e6ff59b68d9339e6233d1f237b7ece703d99840ad6e5858ce47eae572 |
 
 #### Cabal
 
