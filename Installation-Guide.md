@@ -5,7 +5,6 @@ The following installation methods are tested on the following:
 | OS              | Version              | Condition          |
 |-----------------|----------------------|--------------------|
 | Mac OS          | Yosemite             | Working            |
-| Mac OS          | El Capitan           | Working            |
 | Ubuntu          | 16.04                | Working            |
 | CentOS          | 7                    | Working            |
 
@@ -60,12 +59,11 @@ $ yum install lapack-devel z3
 
 You can always obtain the latest Camfort releases from this website: https://github.com/camfort/camfort/releases
 
-You can obtain the older CamFort release 0.804 in binary form for: 
+You can obtain the older CamFort release 0.902 in binary form for:
 
 | OS | sha256 |
 |----|--------|
-| [Linux x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-Linux-x64.tar.gz) | d59b2762f1fe2e355d08c528e665032760f0ae82727ec61b20c170ef0d99d242 |
-| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.804/camfort-MacOS-x64.tar.gz) | d4479692f4d993c0f3468273341c94b89a068d85cdca7111978e8a9856037630 |
+| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.902/camfort-macOS-x64.tar.gz) | a930d990f800d82bda6ef11d36826381a44167cf97e3b7174e27a0a93d5405f0 |
 
 #### Cabal
 
