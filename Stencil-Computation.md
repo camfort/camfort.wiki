@@ -50,7 +50,7 @@ Stencil specifications are used to annotate assignments within a loop. They have
 following general form:
 
 ```
-!= stencil [<approx>,] [readOnce,] <region> :: <variable>
+!= stencil [readOnce,] [<approx>,] <region> :: <variable>
 ```
 
 Here `<region>` is the main description of the access pattern. How regions are
