@@ -31,6 +31,8 @@ $ brew install --HEAD camfort/camfort/camfort
 
 ### Dependencies
 
+As of version 0.903, CamFort requires at least version *4.5* of Z3. Most (Linux) central repositories are lagging behind in this. You may obtain a copy of latest Z3 from their [repository](https://github.com/Z3Prover/bin).
+
 #### Mac OS
 
 ```
@@ -40,17 +42,18 @@ $ brew install gsl pcre gmp z3
 #### Ubuntu
 
 ```
-$ apt-get install liblapack-dev z3
+$ apt-get install liblapack-dev
 ```
 
-You might need to use a personal package archive (PPA) for Z3 if you are
-running 14.04 or earlier (such as `hvr/z3`).
+See dependency notice for Z3 above.
 
 #### CentOS
 
 ```
-$ yum install lapack-devel z3
+$ yum install lapack-devel
 ```
+
+See dependency notice for Z3 above.
 
 ### Stable version
 
