@@ -85,9 +85,11 @@ $ git clone git@github.com:camfort/camfort.git
 $ cd camfort
 ```
 
-#### Using stack (preferred way)
+#### Using Stack (preferred way)
 
 Stack is a great way to manage Haskell projects in development. Learn more on obtaining Stack on their [Github page](https://www.github.com/commercialhaskell/stack).
+
+Our Stack setup requires [fortran-src](https://github.com/camfort/fortran-src) to be copied in the parent directory of CamFort.
 
 ```
 $ stack setup
