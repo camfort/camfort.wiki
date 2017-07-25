@@ -31,7 +31,7 @@ $ brew install --HEAD camfort/camfort/camfort
 
 ### Dependencies
 
-As of version 0.903, CamFort requires at least version *4.5* of Z3. Most (Linux) central repositories are lagging behind in this. You may obtain a copy of latest Z3 from their [repository](https://github.com/Z3Prover/bin).
+As of version 0.903, CamFort requires at least version **4.5** of Z3. Most (Linux) central repositories are lagging behind in this. You may obtain a copy of latest Z3 from their [repository](https://github.com/Z3Prover/bin).
 
 #### Mac OS
 
@@ -61,7 +61,7 @@ See dependency notice for Z3 above.
 
 You can always obtain the latest Camfort releases from this website: https://github.com/camfort/camfort/releases
 
-You can obtain the older CamFort release 0.902 in binary form for:
+You can obtain the older CamFort release 0.903 in binary form for:
 
 | OS | sha256 |
 |----|--------|
