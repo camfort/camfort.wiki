@@ -2,11 +2,10 @@
 
 The following installation methods are tested on the following:
 
-| OS              | Version              | Condition          |
-|-----------------|----------------------|--------------------|
-| Mac OS          | Yosemite             | Working            |
-| Ubuntu          | 16.04                | Working            |
-| CentOS          | 7                    | Working            |
+| OS              | Version              | Last tested version | Condition |
+|-----------------|----------------------|---------------------|-----------|
+| macOS           | Sierra               | 0.903               | Working   |
+| Ubuntu          | Trusty               | 0.903               | Working   |
 
 If you find that _any_ of the methods doesn't work please open an issue. If you try it on a system/version and it works, please let us know so that we can update the guide.
 
