@@ -1,18 +1,11 @@
-# Part II and ACS/Part III Projects
+This page lists project ideas for undergraduate and masters students. For University of Cambridge students please contact either Mistral Contrastin or Dr Andrew Rice; for University of Kent students please contact Dominic Orchard. If you are not a Cambridge or Kent student, but interested in extending CamFort with any of these ideas please open an issue and we can discuss further.
 
-This page lists project ideas for Part II and Part III projects for University
-of Cambridge students. If you are interested in these projects feel free to
-contact Mistral Contrastin or Dr Andrew Rice.
-
-If you are not a Cambridge student, but interested in extending CamFort with
-any of these ideas please open an issue and we can discuss further.
-
-## Part II project ideas
+# Undergraduate project ideas
 
 These projects are interesting ideas that have some precedent one way or
 another. They are selected mainly for ease of evaluation.
 
-### Index data files
+## Index data files
 
 At the moment CamFort works on a whole code base at a time. This is plainly not
 scalable to larger code bases. What would be better would be to process one
@@ -26,7 +19,7 @@ optimise performance, you'd need various indexes etc. and you'd need to think
 about representation formats. Then you could evaluate it by measuring
 performance of different layout tradeoffs that you made.
 
-### Code base exploration
+## Code base exploration
 
 Use the analyses in CamFort to build a code base exploration tool that lets
 developers see how variables are used and find dependencies etc. You would be
@@ -34,7 +27,7 @@ thinking of ways to surface the results of the various analysis passes. I'm
 thinking something like the kind of information that Eclipse can give for java.
 This would probably be evaluated with a user study.
 
-### Preprocessor parsing
+## Preprocessor parsing
 
 We have some code in our corpus which uses the C preprocessor. The project
 would be to extend CamFort to be able to to parsing and analysis in the
@@ -52,11 +45,11 @@ configuration combinations for #defined constants etc. one way to evaluate this
 would be to use our corpus and do a study of how much of the preprocessor you
 need to implement to parse some percentage of the corpus.
 
-## ACS/Part III project ideas
+# Masters level (e.g., Part III/ACS or MSc)
 
 These are the projects better suited for research, as they more open-ended.
 
-### Classification of annotation based verification techniques
+## Classification of annotation based verification techniques
 
 Verification through annotations is a broad generalisation of the subject.
 Annotations widely differ from each other in their expressive power, terseness,
