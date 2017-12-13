@@ -33,16 +33,18 @@ $ brew install --HEAD camfort/camfort/camfort
 
 As of version 0.903, CamFort requires at least version **4.5** of Z3. Most (Linux) central repositories are lagging behind in this. You may obtain a copy of latest Z3 from their [repository](https://github.com/Z3Prover/bin).
 
+CamFort requires at least version 2.5 of the [FLINT library](http://www.flintlib.org/), which may be installed from source or from a package manager in some distributions.
+
 #### Mac OS
 
 ```
-$ brew install gsl pcre gmp z3
+$ brew install gsl pcre gmp z3 flint
 ```
 
 #### Ubuntu
 
 ```
-$ apt-get install liblapack-dev
+$ apt-get install liblapack-dev libflint-dev libgf2x-dev libmpfr-dev libntl-dev
 ```
 
 See dependency notice for Z3 above.
@@ -50,8 +52,10 @@ See dependency notice for Z3 above.
 #### CentOS
 
 ```
-$ yum install lapack-devel
+$ yum install lapack-devel gmp-devel mpfr-devel
 ```
+
+Flint will need to be installed from source.
 
 See dependency notice for Z3 above.
 
