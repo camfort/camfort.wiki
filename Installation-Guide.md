@@ -4,8 +4,8 @@ The following installation methods are tested on the following:
 
 | OS              | Version              | Last tested version | Condition |
 |-----------------|----------------------|---------------------|-----------|
-| macOS           | Sierra               | 0.904               | Working   |
-| Ubuntu          | Trusty               | 0.904               | Working   |
+| macOS           | Sierra               | 0.905               | Working   |
+| Ubuntu          | Trusty               | 0.905               | Working   |
 
 If you find that _any_ of the methods doesn't work please open an issue. If you try it on a system/version and it works, please let us know so that we can update the guide.
 
@@ -64,13 +64,6 @@ See dependency notice for Z3 above.
 #### Binary
 
 You can always obtain the latest Camfort releases from this website: https://github.com/camfort/camfort/releases
-
-You can obtain the older CamFort release 0.904 in binary form for:
-
-| OS | sha256 |
-|----|--------|
-| [MacOS x64](https://github.com/camfort/camfort/releases/download/v0.904/camfort-0.904-x64-macOS.tar.gz) | f61ac59b51865b326f4143be10407a516a62fbb916842844c801b48ee2c804a1 |
-
 
 #### Cabal
 
