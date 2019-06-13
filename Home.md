@@ -18,7 +18,7 @@ used and report back where it went wrong if they are inconsistent.
 
 Common block and equivalence refactoring allows you to remove deprecated idioms from your code.
 
-Many [sanity checks] are available, these look through your code for common mistakes, possible inefficiencies or hints of a potential problem.
+Many [sanity checks](https://github.com/camfort/camfort/wiki/Sanity-Checks) are available, these look through your code for common mistakes, possible inefficiencies or hints of a potential problem.
 
 ## Technical
 
