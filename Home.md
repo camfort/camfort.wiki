@@ -20,6 +20,8 @@ Common block and equivalence refactoring allows you to remove deprecated idioms 
 
 Many [sanity checks](https://github.com/camfort/camfort/wiki/Sanity-Checks) are available, these look through your code for common mistakes, possible inefficiencies or hints of a potential problem.
 
+If you are analysing a large Fortran project with multiple Fortran90-style modules, then please read information about [fsmod](https://github.com/camfort/camfort/wiki/fsmod) files.
+
 ## Technical
 
 Please check our [installation guide](https://github.com/camfort/camfort/wiki/Installation-Guide) if you are having difficulty obtaining
