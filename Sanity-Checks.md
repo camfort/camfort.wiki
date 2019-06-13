@@ -9,7 +9,7 @@ camfort array-check [options] <file-or-directory>
 where options include
 * `--snippets`: if a message with a code location is shown, also display the code 'snippet' in question.
 * `-F<version>`: force parsing under the given Fortran version, e.g. `-F77`, `-F95` or `-F03` instead of guessing based on the filename.
-* `-I<directory>`: search for precompiled '' files in the given directory, to obtain information about Fortran90-style modules that may be used.
+* `-I<directory>`: search for precompiled '[fsmod](https://github.com/camfort/camfort/wiki/fsmod)' files in the given directory, to obtain information about Fortran90-style modules that may be used.
 
 ## array-check
 
