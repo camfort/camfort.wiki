@@ -1,3 +1,7 @@
+# Docker
+
+CamFort is now available on Docker, see our [project page](https://cloud.docker.com/u/camfort/repository/docker/camfort/camfort).
+
 # Installation Guide
 
 The following installation methods are tested on the following:
