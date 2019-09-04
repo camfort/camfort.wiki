@@ -88,7 +88,7 @@ $ cd camfort
 
 #### Using Stack (preferred way)
 
-Stack is a great way to manage Haskell projects in development. Learn more on obtaining Stack on their [Github page](https://www.github.com/commercialhaskell/stack).
+Stack is a great way to manage Haskell projects in development. Learn more on obtaining Stack on their [Github page](https://www.github.com/commercialhaskell/stack). We recommend using the latest version of Stack (we have tested with Stack 2.1.3).
 
 Our Stack setup requires [fortran-src](https://github.com/camfort/fortran-src) to be copied in the parent directory of CamFort.
 
