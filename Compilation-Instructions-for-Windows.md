@@ -1,143 +1,83 @@
-# Setting up the build environment for 64-bit build
+# TODO
+  * 2021-09-22: waiting on FLINT package to be merged
 
-CamFort can be built using an [msys2](https://msys2.github.io/) environment. This should be set up before attempting to build the CamFort binaries.  These instructions are for building 64-bit and 32-bit binaries in a 64-bit Windows environment.
+---
 
-1. Download the msys2 installer from https://msys2.github.io/ and install to `c:\msys64`
-2. Open the msys2 terminal and use `pacman` to install dependencies
-```
-    pacman -S msys/tar mingw-w64-x86_64-toolchain mingw32/mingw-w64-i686-make msys/make msys/wget msys/perl msys/unzip msys/git mingw-w64-i686-toolchain
-```
-3. Create a directory for sources `mkdir /c/camfort-repos`
+*(Last updated 2021-09-22 for CamFort 1.1.0.)*
 
-4. Create an installation directory `mkdir /c/install-64`
+[ghcup]: https://www.haskell.org/ghcup/
+[MSYS2]: https://www.msys2.org/
 
-5. Download GHC. You need at least version 8.0.1
-```
-    cd /c/camfort-repos
-    wget http://downloads.haskell.org/~ghc/8.0.1/ghc-8.0.1-x86_64-unknown-mingw32.tar.xz
-    tar Jxf ghc-8.0.1-x86_64-unknown-mingw32.tar.xz
+We use [MSYS2] for a building platform, and [ghcup] for GHC. They're well-behaved, and with some preparation, the main build process is trivial (& identical to that on Linux). This page guides you on setting up your system for Haskell development via MSYS2 and ghcup.
+
+# Quick guide (Cabal)
+With MSYS2 and GHC installed, install required C libraries (prefix with `${MINGW_PACKAGE_PREFIX}-`):
+
+  * `openblas`
+  * `lapack`
+  * `flint`
+
+Now see [Configuring Cabal on ghcup][].
+
+If configured correctly, `cabal build` should Just Work.
+
+# Full development platform installation guide
+This is what we'll walk through:
+
+  1. Install MSYS2 & CamFort required foreign (C) libraries
+  2. Install ghcup & the GHC version you want
+  3. Build
+
+## Install MSYS2 & foreign libraries
+Download the [MSYS2] installer and run it. We will refer to the install path you use as `$MINGW_PREFIX` (default is `C:\mingw64`).
+
+MSYS2 comes with a number of "environments" or "subsystems" [(MSYS2 documentation)](https://www.msys2.org/docs/environments/), which allows easy support of multiple toolchains. You'll need to pick one to use. We'll use `MINGW64`, the 64-bit MinGW toolchain (the default). You could alternatively use `CLANG64`, which is a 64-bit LLVM-based toolchain.
+
+Open an MSYS2 terminal using the shortcut for your wanted environment. *(If not in your Start menu, you may have to go into the install directory.)* CamFort only depends on one foreign library `flint`, but we also need `lapack` and `openblas` for a dependency (hmatrix). The full package names are dependent on your environment, but it's provided in an environment variable, so run the following:
+
+```sh
+pacman -Sy \
+  ${MINGW_PACKAGE_PREFIX}-flint \
+  ${MINGW_PACKAGE_PREFIX}-lapack \
+  ${MINGW_PACKAGE_PREFIX}-openblas
 ```
 
-6. Download cabal and put the binary in the GHC bin directory
-```
-    cd /c/camfort-repos/
-    wget https://www.haskell.org/cabal/release/cabal-install-1.24.0.0/cabal-install-1.24.0.0-x86_64-unknown-mingw32.zip
-    cd /c/camfort-repos/ghc-8.0.1/bin
-    unzip /c/camfort-repos/cabal-install-1.24.0.0-x86_64-unknown-mingw32.zip
-```
-7. Set your path to include GHC and the cabal install directory
-```
-    export PATH=/c/camfort-repos/ghc-8.0.1/bin/:/c/Users/acr31/AppData/Roaming/cabal/bin:$PATH
-```
-8. Install OpenBLAS
-```
-    cd /c/camfort-repos
-    git clone https://github.com/xianyi/OpenBLAS.git
-    cd OpenBLAS
-    make
-    make PREFIX=/c/install-64 install
-    cp libopenblas.dll /c/install-64/bin
-```
-9. Install hmatrix. You need a version newer than 0.17. This might involve building from source
-```
-    cabal update
-    git clone https://github.com/albertoruiz/hmatrix.git
-    cd hmatrix/packages/base
-    cabal install --flags=openblas --extra-include-dirs="c:\\install-64\include" --extra-lib-dirs="c:\\install-64\lib" --extra-lib-dirs="C:\\msys64\\mingw64\\lib\\gcc\\x86_64-w64-mingw32\\5.3.0"
-```
-10. Install alex and happy
-```
-    cabal install happy
-    cabal install alex
-```
-# Compiling Camfort
+## Install ghcup & GHC
+Head to [ghcup] and **in your MSYS2 shell, run the command provided for Windows Subsystem for Linux**. On 2021-09-22, that was:
 
-1. Install camfort 64-bit
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
 ```
-    git clone https://github.com/camfort/camfort.git
-    cd camfort
-    git checkout v0.804
-    cabal install --flags=openblas --extra-include-dirs="c:\\install-64\include" --extra-lib-dirs="c:\\install-64\lib" --extra-lib-dirs="C:\\msys64\\mingw64\\lib\\gcc\\x86_64-w64-mingw32\\5.3.0"
-```
-2. Copy the relevant binaries and package
-```
-    cp /c/Users/acr31/AppData/Roaming/cabal/bin/camfort.exe /c/install-64/bin
-    cp /c/msys64/mingw64/bin/libgcc_s_seh-1.dll /c/install-64/bin
-    cp /c/msys64/mingw64/bin/libwinpthread-1.dll /c/install-64/bin
-    cp /c/msys64/mingw64/bin/libgfortran-3.dll /c/install-64/bin
-    cp /c/msys64/mingw64/bin/libquadmath-0.dll /c/install-64/bin
-    cd /c/install-64/bin
-    zip ../camfort-Windows-x64.zip *
-```
-# Setting up the build environment for 32-bit build
 
-These steps rely on the 64-bit build too so make sure you've done that first.
+This also installs the recommended version of GHC. If you want a different one, run `ghcup install --set ghc [version]`.
 
-1. Open a 32-bit msys2 shell and create 32-bit source and install directories
-```
-   mkdir /c/camfort-repos/32
-   mkdir /c/install-32
-```
-2. Install GHC
-```
-   cd /c/camfort-repos/32
-   wget http://downloads.haskell.org/~ghc/8.0.1/ghc-8.0.1-i386-unknown-mingw32.tar.xz
-   tar Jxf ghc-8.0.1-i386-unknown-mingw32.tar.xz
-```
-3. Install Cabal
-```
-    cd /c/camfort-repos/32
-    wget https://www.haskell.org/cabal/release/cabal-install-1.24.0.0/cabal-install-1.24.0.0-i386-unknown-mingw32.zip
-    cd /c/camfort-repos/32/ghc-8.0.1/bin
-    unzip /c/camfort-repos/32/cabal-install-1.24.0.0-i386-unknown-mingw32.zip
-```
-4. Install OpenBLAS
-```
-    cd /c/camfort-repos32
-    git clone https://github.com/xianyi/OpenBLAS.git
-    cd OpenBLAS
-    make
-    make PREFIX=/c/install-32 install
-    cp libopenblas.dll /c/install-32/bin
-```
-5. Set your path
-```
-    export PATH=/c/camfort-repos/32/ghc-8.0.1/bin/:/c/Users/acr31/AppData/Roaming/cabal/bin:$PATH
-```
-6. Get hmatrix source
-```
-    cd /c/camfort-repos/32
-    git clone https://github.com/albertoruiz/hmatrix.git
-    cd hmatrix/packages/base
-```
-7. Change hmatrix dll dependency in hmatrix.cabal from `libgcc_s_seh-1.dll` to `libgcc_s_dw2-1.dll`
+Now see [Configuring Cabal on ghcup][].
 
-8. Install hmatrix
-```
-    cabal install --flags=openblas --extra-include-dirs="c:\\install-32\include" --extra-lib-dirs="c:\\install-32\lib" --extra-lib-dirs="C:\\msys64\\mingw32\\lib\\gcc\\i686-w64-mingw32\\5.3.0"
-```
-# Building Camfort 32-bit
+## Build
+Obtain the CamFort source code. Easiest is probably via Git (install with `pacman -S git`):
 
-1. Download source
+```sh
+git clone https://github.com/camfort/camfort
+cd camfort
 ```
-    cd /c/camfort-repos/32
-    git clone https://github.com/camfort/camfort.git
-    cd camfort
-    git checkout v0.804
-```
-2. Update hmatrix dependency in camfort.cabal to 0.18
 
-3. Install Camfort. Note that since we are building with a 32-bit GHC we can only access 4Gb of RAM. This is not enough for the optimiser to run so we need to compile `-O0`
+Now you're in the CamFort repo directory, build.
+
+    cabal build
+
+# General
+## Configuring Cabal on ghcup (on pre-installed MSYS2)
+[Configuring Cabal on ghcup]: #configuring-cabal-on-ghcup-on-pre-installed-msys2
+ghcup usually wants to install its own version of MSYS2, and configures Cabal for it. That means Cabal won't look in the right place for libraries. Add the following to your Cabal config (default `$APPDATA/cabal/config`):
+
+```cabal
+extra-lib-dirs: [install-root]/$MSYSTEM_PREFIX/lib
 ```
-    cabal install --flags=openblas --extra-include-dirs="c:\\install-32\include" --extra-lib-dirs="c:\\install-32\lib" --extra-lib-dirs="C:\\msys64\\mingw32\\lib\\gcc\\i686-w64-mingw32\\5.3.0" --ghc-options="-O0"
+
+You need to expand that environment variable out **and** use `C:/x/y/z`-style paths: forward or backward slash OK, but starting with a `/` is disallowed. For example, using the default MSYS2 install path and in the MINGW64 environment:
+
+```cabal
+extra-lib-dirs: C:/msys64/mingw64/lib
 ```
-4. Package binaries
-```
-    cp /c/Users/acr31/AppData/Roaming/cabal/bin/camfort.exe /c/install-32/bin
-    cp /c/msys64/mingw32/bin/libgcc_s_dw2-1.dll /c/install-32/bin/
-    cp /c/msys64/mingw32/bin/libwinpthread-1.dll /c/install-32/bin/
-    cp /c/msys64/mingw32/bin/libgfortran-3.dll /c/install-32/bin
-    cp /c/msys64/mingw32/bin/libquadmath-0.dll /c/install-32/bin
-    cd /c/install-32/bin
-    zip ../camfort-Windows-x86.zip *
-```
+
+Note that you have to fix this in the config file, not via an `--extra-lib-dirs` flag, because that applies to the top-level package only and not dependencies, so hmatrix won't be able to find its required foreign libraries.
