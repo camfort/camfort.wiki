@@ -74,7 +74,7 @@ ghcup usually wants to install its own version of MSYS2, and configures Cabal fo
 extra-lib-dirs: [install-root]/$MSYSTEM_PREFIX/lib
 ```
 
-You need to expand that environment variable out **and** use `C:/x/y/z`-style paths: forward or backward slash OK, but starting with a `/` is disallowed. For example, using the default MSYS2 install path and in the MINGW64 environment:
+You need to expand that environment variable out **and** use `C:/x/y/z`-style paths: forward or backward slash OK, but starting with a `/` is disallowed. You can get your install root by running `cygpath -m /` (handy for CI setups!). For example, using the default MSYS2 install path and in the MINGW64 environment:
 
 ```cabal
 extra-lib-dirs: C:/msys64/mingw64/lib
