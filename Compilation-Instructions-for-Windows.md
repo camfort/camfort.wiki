@@ -1,9 +1,4 @@
-# TODO
-  * 2021-09-22: waiting on FLINT package to be merged
-
----
-
-*(Last updated 2021-09-22 for CamFort 1.1.0.)*
+*(Last updated 2021-09-27 for CamFort 1.1.1.)*
 
 [ghcup]: https://www.haskell.org/ghcup/
 [MSYS2]: https://www.msys2.org/
@@ -29,9 +24,9 @@ This is what we'll walk through:
   3. Build
 
 ## Install MSYS2 & foreign libraries
-Download the [MSYS2] installer and run it. We will refer to the install path you use as `$MINGW_PREFIX` (default is `C:\mingw64`).
+Download the [MSYS2] installer and run it. Install anywhere you'd like.
 
-MSYS2 comes with a number of "environments" or "subsystems" [(MSYS2 documentation)](https://www.msys2.org/docs/environments/), which allows easy support of multiple toolchains. You'll need to pick one to use. We'll use `MINGW64`, the 64-bit MinGW toolchain (the default). You could alternatively use `CLANG64`, which is a 64-bit LLVM-based toolchain.
+MSYS2 comes with a number of "environments" or "subsystems" [(MSYS2 documentation)](https://www.msys2.org/docs/environments/), which allows easy support of multiple toolchains. You'll need to pick one to use. We'll use `MINGW64`, the 64-bit MinGW toolchain (the default). You could alternatively use `CLANG64`, which is a 64-bit LLVM-based toolchain. *(GHC support for LLVM-based building on Windows is flaky as of Sept 2021, however.)*
 
 Open an MSYS2 terminal using the shortcut for your wanted environment. *(If not in your Start menu, you may have to go into the install directory.)* CamFort only depends on one foreign library `flint`, but we also need `lapack` and `openblas` for a dependency (hmatrix). The full package names are dependent on your environment, but it's provided in an environment variable, so run the following:
 
@@ -43,7 +38,7 @@ pacman -Sy \
 ```
 
 ## Install ghcup & GHC
-Head to [ghcup] and **in your MSYS2 shell, run the command provided for Windows Subsystem for Linux**. On 2021-09-22, that was:
+Head to [ghcup] and **in your MSYS2 shell, run the command provided for Windows Subsystem for Linux**. On 2021-09-27, that was:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
@@ -64,6 +59,8 @@ cd camfort
 Now you're in the CamFort repo directory, build.
 
     cabal build
+
+You can now run CamFort via `cabal run`. Or, run `cabal install` then use the executable directly. See Cabal documentation for further info.
 
 # General
 ## Configuring Cabal on ghcup (on pre-installed MSYS2)
