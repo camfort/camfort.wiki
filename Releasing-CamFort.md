@@ -1,5 +1,7 @@
 2021-10-11 raehik: Some of the releasing process differs with the Travis setup being replaced with GitHub Actions. Mac and Windows builds are automated on roughly the same level as Linux. The [Homebrew formula](https://github.com/camfort/homebrew-camfort) uses a fancy GitHub Actions setup that automates most of the pain away (actually all, but I have no Mac to confirm it all works as expected) -- see the readme for usage.
 
+Extra note: We now also export an sdist and Haddock archive each build. Now for a release, you should merge the release commit, gather the resulting artifacts, then make GitHub and Haddock releases. (It could be automated if anyone's interested.)
+
 ---
 
 This document is for the benefit of maintainers and wouldn't provide any useful information to general user.
