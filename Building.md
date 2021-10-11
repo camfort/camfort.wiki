@@ -12,8 +12,15 @@ These need to be reachable by Cabal/Stack at compile time, and the user at runti
 
 We use the [Z3](https://github.com/Z3Prover/z3) solver for some features. Version 4.5 or higher is required. We only need the main executable present at runtime.
 
-# System-specific guides
-We recommend [ghcup](https://www.haskell.org/ghcup/) for installing GHC on any supported OS.
+## Obtaining the source
+Clone the CamFort Git repository:
+
+    git clone git@github.com:camfort/camfort.git
+
+Alternatively, [releases](https://github.com/camfort/camfort/releases) include a source archive.
+
+## Build tools
+We recommend [ghcup](https://www.haskell.org/ghcup/) for installing GHC on any supported OS. It can also install manage Stack and Cabal for you!
 
 To build on Stack, run the following command in the CamFort source directory:
 
@@ -23,6 +30,13 @@ For Cabal:
 
     cabal build
 
+On Stack, you may wish to build a profiling version with:
+
+    stack build --enable-executable-profiling --enable-library-profiling --ghc-options="-fprof-auto -rtsopts"
+
+You may use `stack run`, `stack install`, `cabal run`, `cabal install` to run CamFort once built. See the tools' respective documentation for usage.
+
+# System-specific guides
 ## Ubuntu
     apt install libflint-dev liblapack-dev libopenblas-dev z3
 
@@ -44,6 +58,9 @@ Via Homebrew:
     brew install flint lapack openblas z3
 
 Install GHC, then build via regular Stack or Cabal commands.
+
+### Troubleshooting
+  * "I have linking problems with iconv". Some Mac OS configurations have problems due to multiple installations of libiconv. There is some very useful advice here: http://blog.omega-prime.co.uk/?p=96
 
 ## Windows
 See [Building on Windows](https://github.com/camfort/camfort/wiki/Building-on-Windows).
