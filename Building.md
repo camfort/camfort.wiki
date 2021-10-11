@@ -33,6 +33,11 @@ Install GHC, then build via regular Stack or Cabal commands.
 
 Install GHC, then build via regular Stack or Cabal commands.
 
+## CentOS
+    yum install lapack-devel gmp-devel mpfr-devel
+
+Flint may need to be installed from source.
+
 ## Mac
 Via Homebrew:
 
