@@ -1,0 +1,44 @@
+See https://github.com/camfort/camfort#building for a general overview. If you don't want to build from source, see https://github.com/camfort/camfort#obtaining (we likely build for your system).
+
+# General overview
+CamFort can build using Cabal or Stack. Due to dependencies, you'll probably need at least 3GiBs RAM and 20 minutes from a fresh development environment.
+
+CamFort depends on the following foreign libraries:
+
+  * [FLINT](https://www.flintlib.org/) >= 2.5
+  * LAPACK, BLAS (required by hmatrix)
+
+These need to be reachable by Cabal/Stack at compile time, and the user at runtime (assuming dynamic linking). You may have to configure Cabal to include the necessary directories. (Especially likely if you're on Windows.)
+
+We use the [Z3](https://github.com/Z3Prover/z3) solver for some features. Version 4.5 or higher is required. We only need the main executable present at runtime.
+
+# System-specific guides
+We recommend [ghcup](https://www.haskell.org/ghcup/) for installing GHC on any supported OS.
+
+To build on Stack, run the following command in the CamFort source directory:
+
+    stack build
+
+For Cabal:
+
+    cabal build
+
+## Ubuntu
+    apt install libflint-dev liblapack-dev libopenblas-dev z3
+
+Install GHC, then build via regular Stack or Cabal commands.
+
+## Arch Linux
+    pacman -S flint lapack openblas z3
+
+Install GHC, then build via regular Stack or Cabal commands.
+
+## Mac
+Via Homebrew:
+
+    brew install flint lapack openblas z3
+
+Install GHC, then build via regular Stack or Cabal commands.
+
+## Windows
+See [Building on Windows](https://github.com/camfort/camfort/wiki/Building-on-Windows).
