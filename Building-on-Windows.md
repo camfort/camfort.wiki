@@ -1,4 +1,4 @@
-*(Last updated 2021-09-27 for CamFort 1.1.1.)*
+*(Last updated 2021-10-11 for CamFort 1.1.2.)*
 
 [ghcup]: https://www.haskell.org/ghcup/
 [MSYS2]: https://www.msys2.org/
