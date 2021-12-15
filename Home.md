@@ -24,5 +24,4 @@ If you are analysing a large Fortran project with multiple Fortran90-style modul
 
 ## Technical
 
-Please check our [installation guide](https://github.com/camfort/camfort/wiki/Installation-Guide) if you are having difficulty obtaining
-CamFort.
+For obtaining CamFort, see the [relevant section of the readme](https://github.com/camfort/camfort#obtaining). For building from source, see [Building](https://github.com/camfort/camfort/wiki/Building).
