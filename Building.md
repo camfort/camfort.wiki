@@ -59,6 +59,14 @@ Via Homebrew:
 
 Install GHC, then build via regular Stack or Cabal commands.
 
+Stack will likely need pointing at the location in which `brew` puts `flint` which can be done by adding this to `stack.yaml` before building. E.g., for flint 2.9.0 placed at `/opt/homebrew/Cellar/flint/2.9.0` then the following would be needed in `stack.yaml`.
+
+    extra-include-dirs:
+      - /opt/homebrew/Cellar/flint/2.9.0/include
+    extra-lib-dirs:
+      - /opt/homebrew/Cellar/flint/2.9.0/lib
+
+
 ### Troubleshooting
   * "I have linking problems with iconv". Some Mac OS configurations have problems due to multiple installations of libiconv. There is some very useful advice here: http://blog.omega-prime.co.uk/?p=96
 
