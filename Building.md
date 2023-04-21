@@ -59,7 +59,7 @@ Via Homebrew:
 
 Install GHC, then build via regular Stack or Cabal commands.
 
-Stack will likely need pointing at the location in which `brew` puts `flint` which can be done by adding this to `stack.yaml` before building. E.g., for flint 2.9.0 placed at `/opt/homebrew/Cellar/flint/2.9.0` then the following would be needed in `stack.yaml`.
+Stack may need pointing explicitly at the location in which `brew` puts `flint` which can be done by adding this to `stack.yaml` before building. E.g., for flint 2.9.0 placed at `/opt/homebrew/Cellar/flint/2.9.0` then the following would be needed in `stack.yaml`.
 
     extra-include-dirs:
       - /opt/homebrew/Cellar/flint/2.9.0/include
