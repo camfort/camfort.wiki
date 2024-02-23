@@ -45,7 +45,7 @@ This is correct:
 real :: m
 ```
 
-So is this:
+So is this (specifying differing units for a number of variables which have been declared all together):
 
 ```fortran
 != unit kg :: m
