@@ -209,6 +209,20 @@ distance_calc.f90:
 distance_calc.f90: Critical variables: distance,speed
 ```
 
+## Literals Mode (Default: Mixed)
+
+CamFort provides three modes for handling numeric literals:
+
+- **Mixed** (default): `0` and `0.0` are polymorphic (can have any units). All other literals are monomorphic.
+- **Poly**: All literals are polymorphic.
+- **Unitless**: All literals are unitless.
+
+Specify the mode with `-l` or `--units-literals`:
+ash
+$ camfort units-suggest -l mixed <src dir/file>    # Mixed (default)
+$ camfort units-suggest -l poly <src dir/file>     # Polymorphic
+$ camfort units-suggest -l unitless <src dir/file> # UnitlessIf `-l` is not specified, mixed mode is used by default.
+
 ### Inference
 
 Once the critical variables are annotated, CamFort can infer and report back
